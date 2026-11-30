@@ -16,11 +16,11 @@ It was agent-tools' `attend` package until shared packages got repositories of t
 ## Using it
 
 ```text
-require github.com/romaine-life/attend v0.1.0
+require forgejo.romaine.life/romaine-life/attend v0.1.0
 ```
 
 ```go
-import "github.com/romaine-life/attend"
+import "forgejo.romaine.life/romaine-life/attend"
 
 if attend.Attended(sessionID, os.Getenv) { ... }
 ```
