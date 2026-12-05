@@ -33,9 +33,26 @@ import "forgejo.romaine.life/ordos/attend"
 if attend.Attended(sessionID, windowSession, os.Getenv) { ... }
 ```
 
+## Rust
+
+The same in Rust: the crate `attend` in `rust/`
+([ATT-145](https://openproject.home.romaine.life/wp/ATT-145)), which the Rust claude-pane takes.
+The Go stays beside it while tmux-strip's Go imports it.
+
+```toml
+attend = { git = "https://forgejo.romaine.life/ordos/attend", tag = "<this repo's newest tag>" }
+```
+
+```rust
+// window_session: the caller pane's attend::WINDOW_SESSION_OPTION, asked of the world
+if attend::attended(&session_id, &window_session, |k| std::env::var(k).unwrap_or_default()) { ... }
+```
+
 ## Testing
 
-`go test ./...`.
+`go test ./...` and `cargo test`. The comparison with the Go: `CMP_DIR=<folder> go test ./compare`
+records the Go's answers (200 cases), then `CMP_DIR=<folder> cargo test --test compare -- --nocapture`
+runs each through the Rust and fails on any difference.
 
 ## Shipping
 
