@@ -1,3 +1,3 @@
-module forgejo.romaine.life/romaine-life/attend
+module forgejo.romaine.life/ordos/attend
 
 go 1.26.1

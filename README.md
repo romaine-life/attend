@@ -1,13 +1,20 @@
 # attend
 
+> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
+> and what ordos needs decides a change here. Repositories outside ordos use it too, from
+> `forgejo.romaine.life/ordos/attend`; what they need comes second.
+
 Says whether a person is at the Claude Code session a hook runs for. claude-pane and tmux-strip
 both ask it, so they can't disagree about a session.
 
 Claude Code marks an interactive session `CLAUDE_CODE_SESSION_ATTENDED=1` and every `claude -p`
-run 0. at-claude runs `claude -p` for the person at its window and names the session it runs in
-`AT_CLAUDE_SESSION` ([ATC-49](https://openproject.home.romaine.life/wp/ATC-49)). A `claude -p`
-started by one of that session's tool calls inherits `AT_CLAUDE_SESSION` but has its own session
-id, so nobody is at it. A run Claude Code didn't mark is neither attended nor unattended.
+run 0. at-claude runs `claude -p` for the person at its window and names the session it runs on
+the window's pane, `@at-claude-session` (`WindowSessionOption`), before claude starts
+([ATC-49](https://openproject.home.romaine.life/wp/ATC-49)). A `claude -p` started by one of that
+session's tool calls runs in the same pane but has its own session id, so nobody is at it. A run
+Claude Code didn't mark is neither attended nor unattended. The caller reads the option from its
+own pane, which its world answers (ordos: tools read no environment for a world fact), and passes
+it in.
 
 It was agent-tools' `attend` package until shared packages got repositories of their own
 ([AGT-85](https://openproject.home.romaine.life/wp/AGT-85),
@@ -16,13 +23,14 @@ It was agent-tools' `attend` package until shared packages got repositories of t
 ## Using it
 
 ```text
-require forgejo.romaine.life/romaine-life/attend v0.1.0
+require forgejo.romaine.life/ordos/attend v0.1.0
 ```
 
 ```go
-import "forgejo.romaine.life/romaine-life/attend"
+import "forgejo.romaine.life/ordos/attend"
 
-if attend.Attended(sessionID, os.Getenv) { ... }
+// windowSession: the caller pane's attend.WindowSessionOption, asked of the world
+if attend.Attended(sessionID, windowSession, os.Getenv) { ... }
 ```
 
 ## Testing
