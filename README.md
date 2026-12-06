@@ -22,22 +22,9 @@ It was agent-tools' `attend` package until shared packages got repositories of t
 
 ## Using it
 
-```text
-require forgejo.romaine.life/ordos/attend v0.1.0
-```
-
-```go
-import "forgejo.romaine.life/ordos/attend"
-
-// windowSession: the caller pane's attend.WindowSessionOption, asked of the world
-if attend.Attended(sessionID, windowSession, os.Getenv) { ... }
-```
-
-## Rust
-
-The same in Rust: the crate `attend` in `rust/`
-([ATT-145](https://openproject.home.romaine.life/wp/ATT-145)), which the Rust claude-pane takes.
-The Go stays beside it while tmux-strip's Go imports it.
+The crate `attend` in `rust/` ([ATT-145](https://openproject.home.romaine.life/wp/ATT-145)).
+The Go package it was converted from went with [ORD-50](https://openproject.home.romaine.life/wp/ORD-50),
+once no Go program imported it; v0.1.2 is the last tag with it.
 
 ```toml
 attend = { git = "https://forgejo.romaine.life/ordos/attend", tag = "<this repo's newest tag>" }
@@ -50,14 +37,12 @@ if attend::attended(&session_id, &window_session, |k| std::env::var(k).unwrap_or
 
 ## Testing
 
-`go test ./...` and `cargo test`. The comparison with the Go: `CMP_DIR=<folder> go test ./compare`
-records the Go's answers (200 cases), then `CMP_DIR=<folder> cargo test --test compare -- --nocapture`
-runs each through the Rust and fails on any difference.
+`cargo test`. The comparison with the Go: `compare/` is the Go's recorder, a module of its own
+that takes the Go package at v0.1.2. `CMP_DIR=<folder> go test ./...` there records the Go's
+answers (200 cases), then `CMP_DIR=<folder> cargo test --test compare -- --nocapture` runs each
+through the Rust and fails on any difference.
 
 ## Shipping
 
-A library: the `release-module` topic in
-[pipeline-templates](https://forgejo.romaine.life/romaine-life/pipeline-templates)' `fleet.json`
-tags each merge that changes the code, and every fleet repository whose `go.mod` requires it
-gets a take-up. Forgejo pushes it to its public GitHub copy, which `proxy.golang.org` serves to
-builds outside CI.
+A library: the `release-module` topic tags each merge that changes the code, and a user takes
+the crate by that tag.
