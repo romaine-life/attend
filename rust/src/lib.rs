@@ -31,11 +31,7 @@ pub fn attended(session_id: &str, window_session: &str, getenv: impl Fn(&str) ->
 }
 
 /// A session Claude Code marks as having nobody at it, at-claude's own excepted.
-pub fn unattended(
-    session_id: &str,
-    window_session: &str,
-    getenv: impl Fn(&str) -> String,
-) -> bool {
+pub fn unattended(session_id: &str, window_session: &str, getenv: impl Fn(&str) -> String) -> bool {
     getenv(MARK) == "0" && !at_claude(session_id, window_session)
 }
 
@@ -53,14 +49,48 @@ mod tests {
         const WINDOW: &str = "97ed869e-0667-4b4e-ab8e-d898b5e15d3e";
         const CHILD: &str = "3b480464-1060-4b45-9f35-17af91242019";
         for (name, marked, window, id, att, unatt) in [
-            ("an interactive Claude Code session", "1", "", CHILD, true, false),
+            (
+                "an interactive Claude Code session",
+                "1",
+                "",
+                CHILD,
+                true,
+                false,
+            ),
             ("at-claude's own session", "0", WINDOW, WINDOW, true, false),
-            ("claude -p from a tool call in an at-claude session", "0", WINDOW, CHILD, false, true),
-            ("claude -p from a tool call in Claude Code (no at-claude window's pane)", "0", "", CHILD, false, true),
+            (
+                "claude -p from a tool call in an at-claude session",
+                "0",
+                WINDOW,
+                CHILD,
+                false,
+                true,
+            ),
+            (
+                "claude -p from a tool call in Claude Code (no at-claude window's pane)",
+                "0",
+                "",
+                CHILD,
+                false,
+                true,
+            ),
             ("claude -p with no session id", "0", WINDOW, "", false, true),
-            ("a run Claude Code didn't mark", "", WINDOW, WINDOW, false, false),
+            (
+                "a run Claude Code didn't mark",
+                "",
+                WINDOW,
+                WINDOW,
+                false,
+                false,
+            ),
         ] {
-            let env = |n: &str| if n == MARK { marked.to_string() } else { String::new() };
+            let env = |n: &str| {
+                if n == MARK {
+                    marked.to_string()
+                } else {
+                    String::new()
+                }
+            };
             assert_eq!(attended(id, window, env), att, "{name}: attended");
             assert_eq!(unattended(id, window, env), unatt, "{name}: unattended");
         }
