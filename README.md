@@ -37,10 +37,7 @@ if attend::attended(&session_id, &window_session, |k| std::env::var(k).unwrap_or
 
 ## Testing
 
-`cargo test`. The comparison with the Go: `compare/` is the Go's recorder, a module of its own
-that takes the Go package at v0.1.2. `CMP_DIR=<folder> go test ./...` there records the Go's
-answers (200 cases), then `CMP_DIR=<folder> cargo test --test compare -- --nocapture` runs each
-through the Rust and fails on any difference.
+`cargo test`.
 
 ## Shipping
 

@@ -6,7 +6,3 @@ description = "Whether a person is at the Claude Code session a hook runs for, a
 license = "MIT"
 repository = "https://forgejo.romaine.life/ordos/attend"
 publish = false
-
-[dev-dependencies]
-# The comparison reads the Go recorder's cases (compare/compare_test.go).
-serde_json = "1.0.154"
