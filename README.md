@@ -1,7 +1,7 @@
 # attend
 
-> A library of [ordos](https://forgejo.romaine.life/ix/ix): ordos is its first consumer,
-> and what ordos needs decides a change here. Repositories outside ordos use it too, from
+> A library of [ix](https://forgejo.romaine.life/ix/ix): ix is its first consumer,
+> and what ix needs decides a change here. Repositories outside ix use it too, from
 > `forgejo.romaine.life/ix/attend`; what they need comes second.
 
 Says whether a person is at the Claude Code session a hook runs for. claude-pane and tmux-strip
@@ -13,7 +13,7 @@ the window's pane, `@at-claude-session` (`WindowSessionOption`), before claude s
 ([ATC-49](https://openproject.home.romaine.life/wp/ATC-49)). A `claude -p` started by one of that
 session's tool calls runs in the same pane but has its own session id, so nobody is at it. A run
 Claude Code didn't mark is neither attended nor unattended. The caller reads the option from its
-own pane, which its world answers (ordos: tools read no environment for a world fact), and passes
+own pane, which its world answers (ix: tools read no environment for a world fact), and passes
 it in.
 
 It was agent-tools' `attend` package until shared packages got repositories of their own

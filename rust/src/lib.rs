@@ -9,7 +9,7 @@
 //! but has its own session id, so nobody is at it. A run Claude Code didn't mark is neither
 //! attended nor unattended.
 //!
-//! The window's session is read from the caller's pane, which the world answers (ordos,
+//! The window's session is read from the caller's pane, which the world answers (ix,
 //! language-and-tools 3: tools read no environment for a world fact); the caller, which
 //! already speaks to its world, passes it in. "" is a pane no at-claude window names a
 //! session on.
