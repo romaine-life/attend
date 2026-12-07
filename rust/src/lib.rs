@@ -1,5 +1,5 @@
 //! Whether a person is at the Claude Code session a hook runs for: the Go package
-//! `forgejo.romaine.life/ordos/attend` in Rust (ATT-145). claude-pane and tmux-strip both ask
+//! `forgejo.romaine.life/ix/attend` in Rust (ATT-145). claude-pane and tmux-strip both ask
 //! it, so they can't disagree about a session.
 //!
 //! Claude Code marks an interactive session `CLAUDE_CODE_SESSION_ATTENDED=1` and every

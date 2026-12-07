@@ -1,8 +1,8 @@
 # attend
 
-> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
+> A library of [ordos](https://forgejo.romaine.life/ix/ix): ordos is its first consumer,
 > and what ordos needs decides a change here. Repositories outside ordos use it too, from
-> `forgejo.romaine.life/ordos/attend`; what they need comes second.
+> `forgejo.romaine.life/ix/attend`; what they need comes second.
 
 Says whether a person is at the Claude Code session a hook runs for. claude-pane and tmux-strip
 both ask it, so they can't disagree about a session.
@@ -27,7 +27,7 @@ The Go package it was converted from went with [ORD-50](https://openproject.home
 once no Go program imported it; v0.1.2 is the last tag with it.
 
 ```toml
-attend = { git = "https://forgejo.romaine.life/ordos/attend", tag = "<this repo's newest tag>" }
+attend = { git = "https://forgejo.romaine.life/ix/attend", tag = "<this repo's newest tag>" }
 ```
 
 ```rust
