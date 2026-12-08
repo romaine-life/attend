@@ -1,45 +1,63 @@
 # attend
 
-> A library of [ordos](https://forgejo.romaine.life/ix/ix): ordos is its first consumer,
-> and what ordos needs decides a change here. Repositories outside ordos use it too, from
-> `forgejo.romaine.life/ix/attend`; what they need comes second.
+> A library of [ix](https://forgejo.romaine.life/ix/ix), the world: ix is its first consumer,
+> and what ix needs decides a change here.
 
-Says whether a person is at the Claude Code session a hook runs for. claude-pane and tmux-strip
-both ask it, so they can't disagree about a session.
+Says whether a person is at the Claude Code session a hook runs for. claude-pane and strip both
+ask it, so they can't disagree about a session.
 
 Claude Code marks an interactive session `CLAUDE_CODE_SESSION_ATTENDED=1` and every `claude -p`
 run 0. at-claude runs `claude -p` for the person at its window and names the session it runs on
-the window's pane, `@at-claude-session` (`WindowSessionOption`), before claude starts
+the window's pane, `@at-claude-session`, before claude starts
 ([ATC-49](https://openproject.home.romaine.life/wp/ATC-49)). A `claude -p` started by one of that
 session's tool calls runs in the same pane but has its own session id, so nobody is at it. A run
 Claude Code didn't mark is neither attended nor unattended. The caller reads the option from its
-own pane, which its world answers (ordos: tools read no environment for a world fact), and passes
-it in.
+own pane, which its world answers (tools read no environment for a world fact), and passes it in.
 
-It was agent-tools' `attend` package until shared packages got repositories of their own
-([AGT-85](https://openproject.home.romaine.life/wp/AGT-85),
+A component of the ix world, in C ([ORD-168](https://openproject.home.romaine.life/wp/ORD-168),
+ORD-129). The Rust it was ported from is in this repository's history up to `1aece98` (v0.1.7),
+and the Go package before it at v0.1.2. It was agent-tools' `attend` package until shared packages got
+repositories of their own ([AGT-85](https://openproject.home.romaine.life/wp/AGT-85),
 [AHT-258](https://openproject.home.romaine.life/wp/AHT-258)).
 
 ## Using it
 
-The crate `attend` in `rust/` ([ATT-145](https://openproject.home.romaine.life/wp/ATT-145)).
-The Go package it was converted from went with [ORD-50](https://openproject.home.romaine.life/wp/ORD-50),
-once no Go program imported it; v0.1.2 is the last tag with it.
+```c
+#include "attend.h"
 
-```toml
-attend = { git = "https://forgejo.romaine.life/ix/attend", tag = "<this repo's newest tag>" }
+// The environment as the caller reads it: the variable's value, or an empty str when unset.
+static str env_var(void *ctx, str name) { ... }
+
+// window_session: the caller pane's ATTEND_WINDOW_SESSION_OPTION, asked of the world.
+if (attend_attended(session_id, window_session, env_var, ctx)) { ... }
 ```
 
-```rust
-// window_session: the caller pane's attend::WINDOW_SESSION_OPTION, asked of the world
-if attend::attended(&session_id, &window_session, |k| std::env::var(k).unwrap_or_default()) { ... }
-```
+| Call | Says |
+| --- | --- |
+| `attend_attended(session_id, window_session, env, ctx)` | A person is at the session: Claude Code marked it 1, or marked it 0 and it is the session at-claude's window names |
+| `attend_unattended(session_id, window_session, env, ctx)` | Claude Code marked it 0 and it isn't at-claude's window's session |
+| `ATTEND_WINDOW_SESSION_OPTION` | `@at-claude-session`, the pane option at-claude sets |
+| `ATTEND_MARK` | `CLAUDE_CODE_SESSION_ATTENDED`, the variable Claude Code marks a session with |
+
+The environment is read through the caller's `env` (an `attend_getenv`), as the Rust took a
+`getenv` closure: the caller decides where the environment comes from, and a test hands in its
+own. Strings are base's `str`; nothing is allocated.
+
+- **Its prefix is `attend_`** (`ATTEND_` for macros), in the `prefix` file the house checker reads.
+- **It uses ix/base** (the `uses` file): `str` and `str_eq`.
 
 ## Testing
 
-`cargo test`.
+With Ammon and its pinned toolchain (romaine-life/ammon), beside a checkout of ix/base:
 
-## Shipping
+    ammon . --name attend --with base=<ix/base checkout>
 
-A library: the `release-module` topic tags each merge that changes the code, and a user takes
-the crate by that tag.
+`test/attend_test.c` is the Rust's test (the Go's TestSessions): each kind of session, attended
+and unattended.
+
+## How it ships
+
+As a component of the world: every pull request runs the C suite (pipeline-templates
+`suites/c`, topic `ci-c`): the build and tests under ASan and UBSan on Windows and Linux,
+LeakSanitizer and ThreadSanitizer on Linux, clang-tidy and the house checker. It ships inside
+ix.exe once the world is born (kb c-world-birth-playbook), not as a release of its own.
