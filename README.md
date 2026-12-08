@@ -15,8 +15,8 @@ Claude Code didn't mark is neither attended nor unattended. The caller reads the
 own pane, which its world answers (tools read no environment for a world fact), and passes it in.
 
 A component of the ix world, in C ([ORD-168](https://openproject.home.romaine.life/wp/ORD-168),
-ORD-129). The Rust it was ported from is in this repository's history up to `9e46b61`, and the Go
-package before it at v0.1.2. It was agent-tools' `attend` package until shared packages got
+ORD-129). The Rust it was ported from is in this repository's history up to `1aece98` (v0.1.7),
+and the Go package before it at v0.1.2. It was agent-tools' `attend` package until shared packages got
 repositories of their own ([AGT-85](https://openproject.home.romaine.life/wp/AGT-85),
 [AHT-258](https://openproject.home.romaine.life/wp/AHT-258)).
 

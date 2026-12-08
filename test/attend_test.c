@@ -36,6 +36,8 @@ TEST(sessions) {
          false, true},
         {"claude -p with no session id", STR("0"), STR(WINDOW), STR(""), false, true},
         {"a run Claude Code didn't mark", STR(""), STR(WINDOW), STR(WINDOW), false, false},
+        // Only 1 and 0 are marks; anything else is a run Claude Code didn't mark.
+        {"a mark that is neither 1 nor 0", STR("yes"), STR(WINDOW), STR(WINDOW), false, false},
     };
     for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
         const struct session_case *c = &cases[i];
@@ -46,6 +48,7 @@ TEST(sessions) {
         EXPECT_EQ(unattended, c->unattended);
         if (attended != c->attended || unattended != c->unattended) {
             printf("    in the case: %s\n", c->name);
+            fflush(stdout);
         }
     }
 }
