@@ -1,8 +1,9 @@
-// The Rust's test, carried over (the Go's TestSessions): each kind of session, attended and
-// unattended, by the mark Claude Code sets and the session the window's pane names.
+// The Rust's test, carried over (the Go's TestSessions) onto Ammon's test harness: each kind of
+// session, attended and unattended, by the mark Claude Code sets and the session the window's pane
+// names.
 #include "attend.h"
 
-#include "check.h"
+#include <ammon_test.h>
 
 // The environment a case runs in: the mark alone.
 struct env {
@@ -15,7 +16,7 @@ static str env_get(void *ctx, str name) {
 }
 
 #define WINDOW "97ed869e-0667-4b4e-ab8e-d898b5e15d3e"
-#define CHILD "3b480464-1060-4b45-9f35-17af91242019"
+#define SPAWNED "3b480464-1060-4b45-9f35-17af91242019"
 
 struct session_case {
     const char *name;
@@ -26,21 +27,25 @@ struct session_case {
     bool unattended;
 };
 
-int main(void) {
+TEST(sessions) {
     const struct session_case cases[] = {
-        {"an interactive Claude Code session", STR("1"), STR(""), STR(CHILD), true, false},
+        {"an interactive Claude Code session", STR("1"), STR(""), STR(SPAWNED), true, false},
         {"at-claude's own session", STR("0"), STR(WINDOW), STR(WINDOW), true, false},
-        {"claude -p from a tool call in an at-claude session", STR("0"), STR(WINDOW), STR(CHILD), false, true},
-        {"claude -p from a tool call in Claude Code (no at-claude window's pane)", STR("0"), STR(""), STR(CHILD), false,
-         true},
+        {"claude -p from a tool call in an at-claude session", STR("0"), STR(WINDOW), STR(SPAWNED), false, true},
+        {"claude -p from a tool call in Claude Code (no at-claude window's pane)", STR("0"), STR(""), STR(SPAWNED),
+         false, true},
         {"claude -p with no session id", STR("0"), STR(WINDOW), STR(""), false, true},
         {"a run Claude Code didn't mark", STR(""), STR(WINDOW), STR(WINDOW), false, false},
     };
     for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
         const struct session_case *c = &cases[i];
         struct env e = {c->marked};
-        ATTEND_CHECK(attend_attended(c->id, c->window, env_get, &e) == c->attended, c->name);
-        ATTEND_CHECK(attend_unattended(c->id, c->window, env_get, &e) == c->unattended, c->name);
+        bool attended = attend_attended(c->id, c->window, env_get, &e);
+        bool unattended = attend_unattended(c->id, c->window, env_get, &e);
+        EXPECT_EQ(attended, c->attended);
+        EXPECT_EQ(unattended, c->unattended);
+        if (attended != c->attended || unattended != c->unattended) {
+            printf("    in the case: %s\n", c->name);
+        }
     }
-    return check_end("attend_test");
 }
