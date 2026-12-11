@@ -7,8 +7,8 @@ Says whether a person is at the Claude Code session a hook runs for. claude-pane
 ask it, so they can't disagree about a session.
 
 Claude Code marks an interactive session `CLAUDE_CODE_SESSION_ATTENDED=1` and every `claude -p`
-run 0. at-claude runs `claude -p` for the person at its window and names the session it runs on
-the window's pane, `@at-claude-session`, before claude starts
+run 0. claude-harness runs `claude -p` for the person at its window and names the session it runs on
+the window's pane, `@claude-harness-session`, before claude starts
 ([ATC-49](https://openproject.home.romaine.life/wp/ATC-49)). A `claude -p` started by one of that
 session's tool calls runs in the same pane but has its own session id, so nobody is at it. A run
 Claude Code didn't mark is neither attended nor unattended. The caller reads the option from its
@@ -34,9 +34,9 @@ if (attend_attended(session_id, window_session, env_var, ctx)) { ... }
 
 | Call | Says |
 | --- | --- |
-| `attend_attended(session_id, window_session, env, ctx)` | A person is at the session: Claude Code marked it 1, or marked it 0 and it is the session at-claude's window names |
-| `attend_unattended(session_id, window_session, env, ctx)` | Claude Code marked it 0 and it isn't at-claude's window's session |
-| `ATTEND_WINDOW_SESSION_OPTION` | `@at-claude-session`, the pane option at-claude sets |
+| `attend_attended(session_id, window_session, env, ctx)` | A person is at the session: Claude Code marked it 1, or marked it 0 and it is the session claude-harness's window names |
+| `attend_unattended(session_id, window_session, env, ctx)` | Claude Code marked it 0 and it isn't claude-harness's window's session |
+| `ATTEND_WINDOW_SESSION_OPTION` | `@claude-harness-session`, the pane option claude-harness sets |
 | `ATTEND_MARK` | `CLAUDE_CODE_SESSION_ATTENDED`, the variable Claude Code marks a session with |
 
 The environment is read through the caller's `env` (an `attend_getenv`), as the Rust took a

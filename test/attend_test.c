@@ -30,9 +30,9 @@ struct session_case {
 TEST(sessions) {
     const struct session_case cases[] = {
         {"an interactive Claude Code session", STR("1"), STR(""), STR(SPAWNED), true, false},
-        {"at-claude's own session", STR("0"), STR(WINDOW), STR(WINDOW), true, false},
-        {"claude -p from a tool call in an at-claude session", STR("0"), STR(WINDOW), STR(SPAWNED), false, true},
-        {"claude -p from a tool call in Claude Code (no at-claude window's pane)", STR("0"), STR(""), STR(SPAWNED),
+        {"claude-harness's own session", STR("0"), STR(WINDOW), STR(WINDOW), true, false},
+        {"claude -p from a tool call in a claude-harness session", STR("0"), STR(WINDOW), STR(SPAWNED), false, true},
+        {"claude -p from a tool call in Claude Code (no claude-harness window's pane)", STR("0"), STR(""), STR(SPAWNED),
          false, true},
         {"claude -p with no session id", STR("0"), STR(WINDOW), STR(""), false, true},
         {"a run Claude Code didn't mark", STR(""), STR(WINDOW), STR(WINDOW), false, false},
